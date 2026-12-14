@@ -196,15 +196,10 @@ class Ps_Specials extends Module implements WidgetInterface
         $products_for_template = [];
 
         if (is_array($products)) {
-            // Assemble & present in bulk or separately, depending on core version
-            $assembleInBulk = method_exists($assembler, 'assembleProducts');
-            if ($assembleInBulk) {
-                $products = $assembler->assembleProducts($products);
-            }
-            foreach ($products as $rawProduct) {
+            foreach ($assembler->assembleProducts($products) as $assembledProduct) {
                 $products_for_template[] = $presenter->present(
                     $presentationSettings,
-                    $assembleInBulk ? $rawProduct : $assembler->assembleProduct($rawProduct),
+                    $assembledProduct,
                     $this->context->language
                 );
             }
